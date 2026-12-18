@@ -143,36 +143,20 @@ img {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
   flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--red-vivid), var(--red-deep));
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 18px rgba(255, 30, 45, 0.35);
-  flex-shrink: 0;
+.brand-logo:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
-.brand-mark svg {
-  width: 15px;
-  height: 15px;
-  fill: #fff;
-}
-
-.brand-name {
-  color: var(--text-primary);
-}
-
-.brand-name span {
-  color: var(--red-vivid);
+.brand-logo-img {
+  height: 24px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .nav-links {
@@ -1496,9 +1480,13 @@ img {
 }
 
 @media (max-width: 520px) {
+  .brand-logo-img {
+    height: 19px;
+  }
+
   .nav-links {
-    gap: 11px;
-    font-size: 0.78rem;
+    gap: 10px;
+    font-size: 0.76rem;
   }
 
   .reels-grid {
