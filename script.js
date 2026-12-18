@@ -13,11 +13,11 @@
 
 const SITE_CONFIG = {
   brandName: 'Matheus.Films',
-  region: 'Baixada Santista (013) — Praia Grande e Santos',
+  region: 'Baixada Santista (013) — Praia Grande, Santos e região',
   whatsappNumber: '5513997177612',
   displayPhone: '(13) 99717-7612',
-  instagramHandle: '@matheus.films',
-  instagramUrl: 'https://instagram.com/matheus.films',
+  instagramHandle: '@matheeus.films',
+  instagramUrl: 'https://instagram.com/matheeus.films',
 };
 
 const PORTFOLIO_VIDEOS = {

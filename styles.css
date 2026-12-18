@@ -1109,6 +1109,93 @@ img {
 }
 
 /* ==========================================================================
+   Process Section (Como funciona o meu PROCESSO?)
+   ========================================================================== */
+.process-section {
+  padding: 28px 0 32px;
+  scroll-margin-top: 76px;
+}
+
+.process-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.process-kicker {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+  letter-spacing: 0.02em;
+}
+
+.process-heading {
+  margin-bottom: 0;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.process-card {
+  background: linear-gradient(155deg, rgba(24, 12, 15, 0.88) 0%, rgba(11, 8, 10, 0.94) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  transition: border-color 0.22s ease, transform 0.22s var(--ease-out);
+}
+
+.process-card:hover {
+  border-color: rgba(255, 30, 45, 0.42);
+  transform: translateY(-2px);
+}
+
+.process-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.process-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 30, 45, 0.14);
+  color: var(--red-vivid);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.process-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.process-step-num {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--red-vivid);
+  opacity: 0.85;
+}
+
+.process-card p {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
    FAQ Accordion
    ========================================================================== */
 .faq-section {
@@ -1467,6 +1554,11 @@ img {
 
   .equip-cards-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
 
