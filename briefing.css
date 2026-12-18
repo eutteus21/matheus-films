@@ -1,0 +1,762 @@
+/* ==========================================================================
+   Matheus.Films — Briefing Criativo (/briefing)
+   Obsidian Black + Vivid Red Gradient · Step-by-Step Guided Flow
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #050507;
+  --bg-surface: rgba(20, 12, 15, 0.86);
+  --bg-input: rgba(255, 255, 255, 0.045);
+  --bg-input-focus: rgba(255, 255, 255, 0.075);
+
+  --red-vivid: #ff1e2d;
+  --red-cinema: #dc0a1c;
+  --red-deep: #7a0410;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b9b3b8;
+  --text-muted: #8a8389;
+
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --wa-green: #25d366;
+  --wa-green-hover: #2ee673;
+  --wa-text: #041b0c;
+
+  --font-display: 'Anton', 'Oswald', 'Arial Narrow', 'Impact', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% -6%, rgba(220, 10, 28, 0.38) 0%, rgba(110, 4, 16, 0.14) 44%, transparent 74%),
+    radial-gradient(circle 600px at 95% 45%, rgba(195, 10, 28, 0.2) 0%, transparent 70%),
+    radial-gradient(circle 580px at 4% 85%, rgba(190, 8, 26, 0.22) 0%, transparent 72%);
+  color: var(--text-primary);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* Subtle cinema film grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.icon-solid {
+  display: inline-block;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.icon-red {
+  color: var(--red-vivid);
+}
+
+.icon-white {
+  color: #ffffff;
+}
+
+.container {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   Minimal Header + Crisp Progress Bar
+   ========================================================================== */
+.briefing-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(5, 5, 7, 0.88);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 62px;
+}
+
+.brand-logo-img {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+.header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Slim, fast-feeling progress rail directly below header */
+.progress-shell {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s var(--ease-out), opacity 0.25s ease;
+}
+
+.progress-shell.is-visible {
+  max-height: 54px;
+  opacity: 1;
+}
+
+.progress-inner {
+  padding: 0 0 12px;
+}
+
+.progress-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 7px;
+}
+
+.progress-step-label strong {
+  color: #ffffff;
+}
+
+.progress-time-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--red-cinema) 0%, var(--red-vivid) 100%);
+  box-shadow: 0 0 14px rgba(255, 30, 45, 0.65);
+  transition: width 0.42s var(--ease-out);
+}
+
+/* ==========================================================================
+   Main Stage & Step Cards
+   ========================================================================== */
+.briefing-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 28px 0 44px;
+}
+
+.step-card {
+  display: none;
+  background: linear-gradient(160deg, rgba(24, 12, 16, 0.9) 0%, rgba(10, 8, 10, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+}
+
+.step-card.is-active {
+  display: block;
+  animation: stepEnter 0.32s var(--ease-out);
+}
+
+@keyframes stepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-vivid);
+  margin-bottom: 10px;
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 7.5vw, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.step-title .accent {
+  color: var(--red-vivid);
+}
+
+.step-lead {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+  margin-bottom: 22px;
+}
+
+.step-lead strong {
+  color: var(--text-primary);
+}
+
+/* Welcome / Intro Highlights */
+.intro-box {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.intro-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.intro-point strong {
+  color: var(--text-primary);
+}
+
+.intro-point-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 30, 45, 0.14);
+  color: var(--red-vivid);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ==========================================================================
+   Form Fields, Selectable Niche Cards & Chips
+   ========================================================================== */
+.field-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.field-row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.field-group {
+  display: grid;
+  gap: 8px;
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.field-label-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.optional-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.field-hint {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-top: -3px;
+}
+
+.input-control,
+.textarea-control {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.textarea-control {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input-control::placeholder,
+.textarea-control::placeholder {
+  color: #777076;
+}
+
+.input-control:focus,
+.textarea-control:focus {
+  outline: none;
+  background: var(--bg-input-focus);
+  border-color: rgba(255, 30, 45, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 30, 45, 0.16);
+}
+
+.input-control.is-invalid {
+  border-color: var(--red-vivid);
+  box-shadow: 0 0 0 3px rgba(255, 30, 45, 0.22);
+}
+
+.field-error {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ff6b75;
+  display: none;
+}
+
+.field-error.is-visible {
+  display: block;
+}
+
+/* Niche Selection Cards (Step 1) */
+.niche-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.niche-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 15px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  transition: all 0.22s var(--ease-out);
+}
+
+.niche-option:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.niche-option.is-selected {
+  background: rgba(255, 30, 45, 0.16);
+  border-color: var(--red-vivid);
+  box-shadow: 0 10px 26px rgba(255, 30, 45, 0.2);
+}
+
+.niche-option-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(255, 30, 45, 0.14);
+  color: var(--red-vivid);
+  display: grid;
+  place-items: center;
+}
+
+.niche-option.is-selected .niche-option-icon {
+  background: var(--red-vivid);
+  color: #ffffff;
+}
+
+.niche-option strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.niche-option span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Clickable Chips (Single & Multi Select) */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn {
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.835rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.18s ease;
+}
+
+.chip-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-primary);
+}
+
+.chip-btn.is-selected {
+  background: var(--red-vivid);
+  border-color: var(--red-vivid);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(255, 30, 45, 0.3);
+}
+
+/* Niche-specific isolated sub-blocks inside Step 4 */
+.niche-panel {
+  display: none;
+}
+
+.niche-panel.is-visible {
+  display: grid;
+  gap: 18px;
+}
+
+/* Conditional follow-up wrapper (e.g. speaking on camera / drone) */
+.conditional-field {
+  display: none;
+  margin-top: 2px;
+}
+
+.conditional-field.is-visible {
+  display: grid;
+  gap: 6px;
+}
+
+.reassurance-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 30, 45, 0.09);
+  border: 1px solid rgba(255, 30, 45, 0.24);
+  font-size: 0.81rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Action Footer Buttons inside Each Step
+   ========================================================================== */
+.step-actions {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.step-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: var(--radius-md);
+  background: var(--red-vivid);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.94rem;
+  box-shadow: 0 10px 28px rgba(255, 30, 45, 0.36);
+  transition: transform 0.2s var(--ease-out), background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #ff3543;
+  transform: translateY(-1px);
+}
+
+.btn-primary-full {
+  width: 100%;
+  padding: 15px 24px;
+  font-size: 1rem;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.86rem;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--text-primary);
+}
+
+.btn-skip {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 8px 10px;
+  transition: color 0.2s ease;
+}
+
+.btn-skip:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Final Summary & Delivery Screen
+   ========================================================================== */
+.summary-box {
+  background: rgba(5, 5, 7, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  max-height: 290px;
+  overflow-y: auto;
+  margin-bottom: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 30, 45, 0.45) rgba(255, 255, 255, 0.06);
+}
+
+.summary-pre {
+  font-family: var(--font-body);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-whatsapp-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  background: var(--wa-green);
+  color: var(--wa-text);
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 14px 36px rgba(37, 211, 102, 0.24);
+  transition: transform 0.22s var(--ease-out), background 0.22s ease;
+  margin-bottom: 12px;
+}
+
+.btn-whatsapp-primary:hover {
+  background: var(--wa-green-hover);
+  transform: translateY(-2px);
+}
+
+.summary-secondary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.next-steps-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.next-step-pill {
+  padding: 10px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: center;
+}
+
+.next-step-pill span {
+  display: block;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-vivid);
+  margin-bottom: 2px;
+}
+
+.next-step-pill strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-primary);
+}
+
+/* Footer */
+.briefing-footer {
+  padding: 18px 0 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #171214;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  transition: opacity 0.24s ease, transform 0.24s var(--ease-out);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive */
+@media (min-width: 580px) {
+  .step-card {
+    padding: 34px 32px;
+  }
+
+  .field-row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  .step-card {
+    padding: 22px 18px;
+  }
+
+  .niche-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-secondary-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .next-steps-strip {
+    grid-template-columns: 1fr;
+  }
+}

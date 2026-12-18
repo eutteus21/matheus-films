@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Briefing Criativo — Matheus.Films</title>
+  <meta
+    name="description"
+    content="Briefing rápido da Matheus.Films para alinhar objetivo, roteiro e estratégia antes da gravação."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff1e2d'/%3E%3Cpolygon points='12,8 25,16 12,24' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./briefing.css" />
+</head>
+<body>
+  <!-- Minimal Header + Progress Rail -->
+  <header class="briefing-header">
+    <div class="container">
+      <div class="header-bar">
+        <img
+          src="./assets/logo-matheus-films.png"
+          alt="Matheus.Films"
+          class="brand-logo-img"
+          width="244"
+          height="37"
+        />
+        <span class="header-meta">
+          <svg class="icon-solid icon-red" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-2 16H8v-2h4v2zm4-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+          </svg>
+          <span>Briefing Rápido</span>
+        </span>
+      </div>
+
+      <div class="progress-shell" id="progress-shell" aria-live="polite">
+        <div class="progress-inner">
+          <div class="progress-meta-row">
+            <span class="progress-step-label" id="progress-label">Passo <strong>1</strong> de 6</span>
+            <span class="progress-time-hint" id="progress-time-hint">
+              <svg class="icon-solid icon-red" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11h-5v-2h3V6h2v7z" />
+              </svg>
+              <span>Menos de 2 min</span>
+            </span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="briefing-main">
+    <div class="container">
+      <!-- ============================================================== -->
+      <!-- TELA 0: INTRODUÇÃO AO BRIEFING                                 -->
+      <!-- ============================================================== -->
+      <section class="step-card is-active" id="step-intro" data-step="0">
+        <div class="step-kicker">
+          <svg class="icon-solid icon-red" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+          </svg>
+          <span>Etapa 1 do Processo — Alinhamento Inicial</span>
+        </div>
+
+        <h1 class="step-title">
+          O QUE É ESTE <span class="accent">BRIEFING?</span>
+        </h1>
+
+        <p class="step-lead">
+          Este briefing é um questionário rápido para eu entender o seu objetivo, o seu estilo e os detalhes importantes
+          do seu projeto antes da nossa gravação. <strong>Ele não é totalmente obrigatório</strong> — você pode pular o que ainda não tiver definido.
+          Porém, quanto mais informações você compartilhar aqui, melhor eu consigo montar o roteiro e entregar o serviço
+          <strong>da melhor maneira e o mais rápido possível</strong>.
+        </p>
+
+        <div class="intro-box">
+          <div class="intro-point">
+            <span class="intro-point-icon" aria-hidden="true">
+              <svg class="icon-solid" width="15" height="15" viewBox="0 0 24 24">
+                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+              </svg>
+            </span>
+            <span><strong>Rápido e objetivo:</strong> apenas 6 passos curtos, quase tudo com botões para clicar — leva cerca de 2 minutos.</span>
+          </div>
+
+          <div class="intro-point">
+            <span class="intro-point-icon" aria-hidden="true">
+              <svg class="icon-solid" width="15" height="15" viewBox="0 0 24 24">
+                <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
+            </span>
+            <span><strong>Sem pressão:</strong> não precisa saber tudo agora. Responda o que puder e pule o que preferir alinharmos juntos.</span>
+          </div>
+
+          <div class="intro-point">
+            <span class="intro-point-icon" aria-hidden="true">
+              <svg class="icon-solid" width="15" height="15" viewBox="0 0 24 24">
+                <path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z" />
+              </svg>
+            </span>
+            <span><strong>Adaptado ao seu nicho:</strong> você escolhe sua área e só aparecem as perguntas que realmente fazem sentido para você.</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary btn-primary-full" id="start-briefing-btn">
+          <span>Começar briefing</span>
+          <svg class="icon-solid icon-white" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PASSO 1: IDENTIFICAÇÃO E NICHO                                 -->
+      <!-- ============================================================== -->
+      <section class="step-card" id="step-1" data-step="1">
+        <div class="step-kicker">
+          <svg class="icon-solid icon-red" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.33 0-8 2.17-8 5v1h16v-1c0-2.83-3.67-5-8-5z" />
+          </svg>
+          <span>Passo 1 — Sobre você</span>
+        </div>
+
+        <h2 class="step-title">QUEM É <span class="accent">VOCÊ</span> E QUAL SEU NICHO?</h2>
+        <p class="step-lead">
+          Preencha seus dados básicos e escolha o seu nicho para carregar apenas as perguntas feitas para o seu tipo de projeto.
+        </p>
+
+        <div class="field-stack">
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="client-name">
+                <span class="field-label-left">Seu nome</span>
+              </label>
+              <input
+                type="text"
+                id="client-name"
+                class="input-control"
+                placeholder="Ex.: Carlos Silva"
+                autocomplete="name"
+              />
+              <span class="field-error" id="err-name">Informe seu nome para continuarmos.</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="client-phone">
+                <span class="field-label-left">Seu WhatsApp</span>
+              </label>
+              <input
+                type="tel"
+                id="client-phone"
+                class="input-control"
+                placeholder="(13) 99999-9999"
+                autocomplete="tel"
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="client-company">
+              <span class="field-label-left">Nome da empresa / projeto</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <input
+              type="text"
+              id="client-company"
+              class="input-control"
+              placeholder="Ex.: Imobiliária Costa Azul, Restaurante Brasa 013, Mandato..."
+            />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">
+              <span class="field-label-left">Qual é o seu nicho?</span>
+            </span>
+            <div class="niche-grid" id="niche-grid" role="radiogroup" aria-label="Escolha o seu nicho">
+              <button type="button" class="niche-option" data-niche="imobiliaria" role="radio" aria-checked="false">
+                <span class="niche-option-icon" aria-hidden="true">
+                  <svg class="icon-solid" width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                  </svg>
+                </span>
+                <strong>Imobiliária / Corretor</strong>
+                <span>Imóveis, lançamentos e drone</span>
+              </button>
+
+              <button type="button" class="niche-option" data-niche="restaurante" role="radio" aria-checked="false">
+                <span class="niche-option-icon" aria-hidden="true">
+                  <svg class="icon-solid" width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z" />
+                  </svg>
+                </span>
+                <strong>Restaurante / Gastronomia</strong>
+                <span>Pratos, brasa, drinks e salão</span>
+              </button>
+
+              <button type="button" class="niche-option" data-niche="politica" role="radio" aria-checked="false">
+                <span class="niche-option-icon" aria-hidden="true">
+                  <svg class="icon-solid" width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" />
+                  </svg>
+                </span>
+                <strong>Política / Campanha</strong>
+                <span>Mandatos, ruas e discursos</span>
+              </button>
+
+              <button type="button" class="niche-option" data-niche="outro" role="radio" aria-checked="false">
+                <span class="niche-option-icon" aria-hidden="true">
+                  <svg class="icon-solid" width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z" />
+                  </svg>
+                </span>
+                <strong>Outro projeto</strong>
+                <span>Empresas, marcas ou eventos</span>
+              </button>
+            </div>
+            <span class="field-error" id="err-niche">Selecione um nicho para personalizarmos as perguntas.</span>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn-secondary" data-prev>Voltar</button>
+          <div class="step-actions-right">
+            <button type="button" class="btn-primary" id="step-1-next">
+              <span>Continuar</span>
+              <svg class="icon-solid icon-white" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PASSO 2: OBJETIVO E PÚBLICO-ALVO (Adaptado ao Nicho)           -->
+      <!-- ============================================================== -->
+      <section class="step-card" id="step-2" data-step="2">
+        <div class="step-kicker">
+          <svg class="icon-solid icon-red" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 16a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+          </svg>
+          <span>Passo 2 — Direção Estratégica</span>
+        </div>
+
+        <h2 class="step-title">OBJETIVO E <span class="accent">PÚBLICO-ALVO</span></h2>
+        <p class="step-lead">
+          O que você quer gerar com esses vídeos e com quem estamos falando?
+        </p>
+
+        <div class="field-stack">
+          <div class="field-group">
+            <span class="field-label">
+              <span class="field-label-left">Objetivo principal do vídeo</span>
+              <span class="optional-tag">pode marcar mais de um</span>
+            </span>
+            <div class="chip-row" id="objective-chips"></div>
+            <input
+              type="text"
+              id="objective-extra"
+              class="input-control"
+              placeholder="Quer complementar o objetivo? (opcional)"
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="target-audience">
+              <span class="field-label-left">Quem é o seu público-alvo?</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <textarea
+              id="target-audience"
+              class="textarea-control"
+              placeholder="Quem você quer atingir com esse vídeo?"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn-secondary" data-prev>Voltar</button>
+          <div class="step-actions-right">
+            <button type="button" class="btn-skip" data-next>Pular</button>
+            <button type="button" class="btn-primary" data-next>
+              <span>Continuar</span>
+              <svg class="icon-solid icon-white" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PASSO 3: SERVIÇO, QUANTIDADE E ONDE VAI PUBLICAR               -->
+      <!-- ============================================================== -->
+      <section class="step-card" id="step-3" data-step="3">
+        <div class="step-kicker">
+          <svg class="icon-solid icon-red" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4h-4z" />
+          </svg>
+          <span>Passo 3 — Escopo e Formato</span>
+        </div>
+
+        <h2 class="step-title">SERVIÇO, <span class="accent">QUANTIDADE</span> E CANAIS</h2>
+        <p class="step-lead">
+          Toque nas opções que melhor representam o que você tem em mente.
+        </p>
+
+        <div class="field-stack">
+          <div class="field-group">
+            <span class="field-label">
+              <span class="field-label-left">Tipo de serviço</span>
+            </span>
+            <div class="chip-row" data-single-group="service">
+              <button type="button" class="chip-btn" data-value="Vídeo completo (captação + edição)">Vídeo completo (captação + edição)</button>
+              <button type="button" class="chip-btn" data-value="Drone + Captação">Drone + Captação</button>
+              <button type="button" class="chip-btn" data-value="Pacote mensal">Pacote mensal</button>
+              <button type="button" class="chip-btn" data-value="Somente edição estratégica">Somente edição estratégica</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">
+              <span class="field-label-left">Quantos vídeos você tem em mente?</span>
+            </span>
+            <div class="chip-row" data-single-group="quantity">
+              <button type="button" class="chip-btn" data-value="1 vídeo">1 vídeo</button>
+              <button type="button" class="chip-btn" data-value="2 a 4 vídeos">2 a 4 vídeos</button>
+              <button type="button" class="chip-btn" data-value="5 a 8 vídeos">5 a 8 vídeos</button>
+              <button type="button" class="chip-btn" data-value="10 ou mais vídeos">10 ou mais vídeos</button>
+              <button type="button" class="chip-btn" data-value="Ainda vou definir">Ainda vou definir</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">
+              <span class="field-label-left">Onde vai ser publicado?</span>
+              <span class="optional-tag">pode marcar vários</span>
+            </span>
+            <div class="chip-row" data-multi-group="channels">
+              <button type="button" class="chip-btn" data-value="Instagram Reels">Instagram Reels</button>
+              <button type="button" class="chip-btn" data-value="TikTok">TikTok</button>
+              <button type="button" class="chip-btn" data-value="WhatsApp">WhatsApp</button>
+              <button type="button" class="chip-btn" data-value="Tráfego Pago / Anúncios">Tráfego Pago</button>
+              <button type="button" class="chip-btn" data-value="YouTube">YouTube</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">
+              <span class="field-label-left">Formato do vídeo</span>
+            </span>
+            <div class="chip-row" data-single-group="aspect">
+              <button type="button" class="chip-btn" data-value="Vertical 9:16 (Reels / TikTok / Stories)">Vertical 9:16</button>
+              <button type="button" class="chip-btn" data-value="Horizontal 16:9 (YouTube / TV / Site)">Horizontal 16:9</button>
+              <button type="button" class="chip-btn" data-value="Ambos (9:16 e 16:9)">Ambos</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn-secondary" data-prev>Voltar</button>
+          <div class="step-actions-right">
+            <button type="button" class="btn-skip" data-next>Pular</button>
+            <button type="button" class="btn-primary" data-next>
+              <span>Continuar</span>
+              <svg class="icon-solid icon-white" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PASSO 4: BLOCO EXCLUSIVO DO NICHO ESCOLHIDO                    -->
+      <!-- ============================================================== -->
+      <section class="step-card" id="step-4" data-step="4">
+        <div class="step-kicker">
+          <svg class="icon-solid icon-red" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+          </svg>
+          <span id="niche-step-kicker">Passo 4 — Detalhes do seu Nicho</span>
+        </div>
+
+        <h2 class="step-title" id="niche-step-title">DETALHES DO <span class="accent">PROJETO</span></h2>
+        <p class="step-lead" id="niche-step-lead">
+          Perguntas pensadas especificamente para valorizar o seu segmento.
+        </p>
+
+        <!-- 4A. IMOBILIÁRIA / CORRETOR -->
+        <div class="niche-panel" id="niche-panel-imobiliaria">
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">Tipo de imóvel</span></span>
+            <div class="chip-row" data-single-group="imob_type">
+              <button type="button" class="chip-btn" data-value="Casa / Sobrado">Casa / Sobrado</button>
+              <button type="button" class="chip-btn" data-value="Apartamento / Cobertura">Apartamento / Cobertura</button>
+              <button type="button" class="chip-btn" data-value="Lançamento / Empreendimento">Lançamento</button>
+              <button type="button" class="chip-btn" data-value="Comercial">Comercial</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">Foco da divulgação</span></span>
+            <div class="chip-row" data-single-group="imob_focus">
+              <button type="button" class="chip-btn" data-value="Venda">Venda</button>
+              <button type="button" class="chip-btn" data-value="Locação / Temporada">Locação</button>
+              <button type="button" class="chip-btn" data-value="Lançamento">Lançamento</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="imob-highlights">
+              <span class="field-label-left">3 a 5 diferenciais que não podem faltar</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <textarea
+              id="imob-highlights"
+              class="textarea-control"
+              placeholder="Ex.: vista mar, área gourmet, fachada, piscina/lazer, localização no bairro..."
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">Formato de apresentação</span></span>
+            <div class="chip-row" data-single-group="imob_presenter">
+              <button type="button" class="chip-btn" data-value="Corretor apresentando (tour guiado)">Corretor apresentando (tour guiado)</button>
+              <button type="button" class="chip-btn" data-value="Só imagens + narração/legendas">Só imagens + narração/legendas</button>
+              <button type="button" class="chip-btn" data-value="Quero sugestão do Matheus">Quero sugestão</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">O condomínio exige autorização para equipe e drone?</span></span>
+            <div class="chip-row" data-single-group="imob_auth">
+              <button type="button" class="chip-btn" data-value="Sim, precisa avisar antes">Sim, precisa avisar antes</button>
+              <button type="button" class="chip-btn" data-value="Não exige autorização prévia">Não exige</button>
+              <button type="button" class="chip-btn" data-value="Vou confirmar com o condomínio">Vou confirmar</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">Melhor horário de luz natural no imóvel</span></span>
+            <div class="chip-row" data-single-group="imob_light">
+              <button type="button" class="chip-btn" data-value="Manhã">Manhã</button>
+              <button type="button" class="chip-btn" data-value="Tarde">Tarde</button>
+              <button type="button" class="chip-btn" data-value="Pôr do sol / Golden Hour">Pôr do sol (Golden Hour)</button>
+              <button type="button" class="chip-btn" data-value="Não sei ainda">Não sei ainda</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4B. RESTAURANTE / GASTRONOMIA -->
+        <div class="niche-panel" id="niche-panel-restaurante">
+          <div class="field-group">
+            <label class="field-label" for="rest-dishes">
+              <span class="field-label-left">Quais pratos, cortes ou drinks são os carros-chefe?</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <textarea
+              id="rest-dishes"
+              class="textarea-control"
+              placeholder="Ex.: picanha na brasa, burger artesanal, drinks autorais, sobremesa da casa..."
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">
+              <span class="field-label-left">O que vamos mostrar nas gravações?</span>
+              <span class="optional-tag">pode marcar vários</span>
+            </span>
+            <div class="chip-row" data-multi-group="rest_scenes">
+              <button type="button" class="chip-btn" data-value="Bastidores na cozinha / brasa (fogo e preparo)">Cozinha / brasa e preparo</button>
+              <button type="button" class="chip-btn" data-value="Finalização e closes dos pratos">Finalização e closes</button>
+              <button type="button" class="chip-btn" data-value="Bar e preparo de drinks">Bar e drinks</button>
+              <button type="button" class="chip-btn" data-value="Clima do salão e clientes">Clima do salão</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">Qual é o foco principal agora?</span></span>
+            <div class="chip-row" data-single-group="rest_focus">
+              <button type="button" class="chip-btn" data-value="Lotar o salão">Lotar o salão</button>
+              <button type="button" class="chip-btn" data-value="Impulsionar delivery">Impulsionar delivery</button>
+              <button type="button" class="chip-btn" data-value="Divulgar promoção ou cardápio novo">Promoção / cardápio novo</button>
+              <button type="button" class="chip-btn" data-value="Fortalecer a marca no Instagram">Fortalecer a marca</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">Melhor horário para gravarmos com calma</span></span>
+            <div class="chip-row" data-single-group="rest_time">
+              <button type="button" class="chip-btn" data-value="Antes de abrir a casa">Antes de abrir</button>
+              <button type="button" class="chip-btn" data-value="Horário de menor movimento">Menor movimento</button>
+              <button type="button" class="chip-btn" data-value="Durante o serviço com casa cheia">Com casa cheia</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4C. POLÍTICA / CAMPANHA -->
+        <div class="niche-panel" id="niche-panel-politica">
+          <div class="field-group">
+            <span class="field-label">
+              <span class="field-label-left">Foco principal dos vídeos</span>
+              <span class="optional-tag">pode marcar vários</span>
+            </span>
+            <div class="chip-row" data-multi-group="pol_format">
+              <button type="button" class="chip-btn" data-value="Caminhada e escuta nas ruas">Caminhada e escuta nas ruas</button>
+              <button type="button" class="chip-btn" data-value="Cortes de discurso dinâmicos">Cortes de discurso</button>
+              <button type="button" class="chip-btn" data-value="Bastidores reais do dia a dia">Bastidores reais</button>
+              <button type="button" class="chip-btn" data-value="Entregas, obras e projetos">Entregas e projetos</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">Tom de comunicação desejado</span></span>
+            <div class="chip-row" data-single-group="pol_tone">
+              <button type="button" class="chip-btn" data-value="Próximo, humano e popular">Próximo e popular</button>
+              <button type="button" class="chip-btn" data-value="Direto, firme e objetivo">Direto e firme</button>
+              <button type="button" class="chip-btn" data-value="Institucional moderno (sem formato quadradão)">Institucional moderno</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="pol-topics">
+              <span class="field-label-left">Pautas ou mensagens prioritárias</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <textarea
+              id="pol-topics"
+              class="textarea-control"
+              placeholder="Ex.: saúde, educação, segurança, prestações de contas, agenda de eventos..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- 4D. OUTRO PROJETO -->
+        <div class="niche-panel" id="niche-panel-outro">
+          <div class="field-group">
+            <label class="field-label" for="other-details">
+              <span class="field-label-left">Quais pontos ou diferenciais não podem faltar no vídeo?</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <textarea
+              id="other-details"
+              class="textarea-control"
+              placeholder="Conte brevemente o que sua empresa/serviço faz e o que precisa ficar claro para quem assistir."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn-secondary" data-prev>Voltar</button>
+          <div class="step-actions-right">
+            <button type="button" class="btn-skip" data-next>Pular</button>
+            <button type="button" class="btn-primary" data-next>
+              <span>Continuar</span>
+              <svg class="icon-solid icon-white" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PASSO 5: CÂMERA, DRONE E REFERÊNCIAS                           -->
+      <!-- ============================================================== -->
+      <section class="step-card" id="step-5" data-step="5">
+        <div class="step-kicker">
+          <svg class="icon-solid icon-red" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+          </svg>
+          <span>Passo 5 — Estilo e Captação</span>
+        </div>
+
+        <h2 class="step-title">CÂMERA, <span class="accent">DRONE</span> E REFERÊNCIAS</h2>
+        <p class="step-lead">
+          Quase lá! Isso me ajuda a preparar o setup certo e acertar o ritmo da edição de primeira.
+        </p>
+
+        <div class="field-stack">
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">Vai ter alguém falando na câmera?</span></span>
+            <div class="chip-row" data-single-group="speaking" id="speaking-chips">
+              <button type="button" class="chip-btn" data-value="Sim">Sim</button>
+              <button type="button" class="chip-btn" data-value="Não (só imagens / narração / legendas)">Não</button>
+              <button type="button" class="chip-btn" data-value="Ainda em dúvida">Ainda em dúvida</button>
+            </div>
+
+            <div class="conditional-field" id="speaking-who-wrap">
+              <input
+                type="text"
+                id="speaking-who"
+                class="input-control"
+                placeholder="Quem vai falar na câmera? (Ex.: eu mesmo, sócio, corretor...)"
+              />
+              <div class="reassurance-note">
+                <svg class="icon-solid icon-red" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+                <span>Não precisa se preocupar se tiver vergonha: eu organizo os tópicos e conduzo tudo na hora para ficar natural.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label"><span class="field-label-left">Precisa de imagens aéreas com Drone?</span></span>
+            <div class="chip-row" data-single-group="drone" id="drone-chips">
+              <button type="button" class="chip-btn" data-value="Sim, quero drone">Sim</button>
+              <button type="button" class="chip-btn" data-value="Não precisa de drone">Não</button>
+              <button type="button" class="chip-btn" data-value="Quero avaliar se faz sentido">Quero avaliar</button>
+            </div>
+
+            <div class="conditional-field" id="drone-perm-wrap">
+              <input
+                type="text"
+                id="drone-notes"
+                class="input-control"
+                placeholder="O local permite voo de drone sem restrição? (opcional)"
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ref-links">
+              <span class="field-label-left">Links de referência (ritmo ou estilo que você curte)</span>
+              <span class="optional-tag">1 a 3 links · opcional</span>
+            </label>
+            <textarea
+              id="ref-links"
+              class="textarea-control"
+              placeholder="Cole aqui links de vídeos ou perfis que você gosta (Instagram, TikTok, YouTube...)"
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ref-dislikes">
+              <span class="field-label-left">Tem algo que você NÃO gosta de jeito nenhum?</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <input
+              type="text"
+              id="ref-dislikes"
+              class="input-control"
+              placeholder="Ex.: música muito agitada, legendas exageradas, vídeo muito engessado..."
+            />
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn-secondary" data-prev>Voltar</button>
+          <div class="step-actions-right">
+            <button type="button" class="btn-skip" data-next>Pular</button>
+            <button type="button" class="btn-primary" data-next>
+              <span>Último passo</span>
+              <svg class="icon-solid icon-white" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PASSO 6: LOCAL, DATA E PRAZO                                   -->
+      <!-- ============================================================== -->
+      <section class="step-card" id="step-6" data-step="6">
+        <div class="step-kicker">
+          <svg class="icon-solid icon-red" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+          </svg>
+          <span>Passo 6 — Agenda e Entrega</span>
+        </div>
+
+        <h2 class="step-title">LOCAL, <span class="accent">DATA</span> E PRAZO</h2>
+        <p class="step-lead">
+          Último passo! Informe onde será a gravação e sua disponibilidade para já alinharmos a agenda.
+        </p>
+
+        <div class="field-stack">
+          <div class="field-group">
+            <label class="field-label" for="shoot-location">
+              <span class="field-label-left">Endereço / cidade da gravação</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <input
+              type="text"
+              id="shoot-location"
+              class="input-control"
+              placeholder="Ex.: Praia Grande, Santos, região 013 — ou edição à distância"
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="shoot-availability">
+              <span class="field-label-left">Melhores dias e horários para gravar</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <input
+              type="text"
+              id="shoot-availability"
+              class="input-control"
+              placeholder="Ex.: Terça ou quinta no período da manhã / final da tarde"
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="shoot-deadline">
+              <span class="field-label-left">Tem alguma data limite para receber os vídeos prontos?</span>
+              <span class="optional-tag">opcional</span>
+            </label>
+            <input
+              type="text"
+              id="shoot-deadline"
+              class="input-control"
+              placeholder="Ex.: Preciso até dia 25 / sem data fixa"
+            />
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn-secondary" data-prev>Voltar</button>
+          <div class="step-actions-right">
+            <button type="button" class="btn-primary" id="finish-briefing-btn">
+              <span>Gerar briefing pronto</span>
+              <svg class="icon-solid icon-white" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TELA FINAL: RESUMO + ENVIAR NO WHATSAPP / COPIAR / BAIXAR      -->
+      <!-- ============================================================== -->
+      <section class="step-card" id="step-summary" data-step="7">
+        <div class="step-kicker">
+          <svg class="icon-solid icon-red" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+          </svg>
+          <span>Briefing Concluído</span>
+        </div>
+
+        <h2 class="step-title">TUDO PRONTO PARA <span class="accent">ENVIAR!</span></h2>
+        <p class="step-lead">
+          Confira seu resumo abaixo e clique no botão verde para me enviar direto no WhatsApp.
+          Com isso em mãos, eu já monto o <strong>Roteiro</strong>, alinhamos a <strong>Captação</strong> e entrego tudo organizado no <strong>Google Drive</strong>.
+        </p>
+
+        <div class="summary-box">
+          <pre class="summary-pre" id="summary-preview-text"></pre>
+        </div>
+
+        <a
+          href="https://wa.me/5513997177612"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp-primary"
+          id="send-briefing-wa-btn"
+        >
+          <svg class="icon-solid" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.08c-.25.7-1.43 1.34-1.98 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.18.01.43-.07.68.52.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z" />
+          </svg>
+          <span>Enviar briefing no WhatsApp</span>
+        </a>
+
+        <div class="summary-secondary-actions">
+          <button type="button" class="btn-secondary" id="copy-briefing-btn">
+            <svg class="icon-solid icon-red" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z" />
+            </svg>
+            <span>Copiar resumo</span>
+          </button>
+
+          <button type="button" class="btn-secondary" id="download-briefing-btn">
+            <svg class="icon-solid icon-red" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+            </svg>
+            <span>Baixar em .txt</span>
+          </button>
+        </div>
+
+        <div class="next-steps-strip" aria-label="Próximas etapas do processo">
+          <div class="next-step-pill">
+            <span>Etapa 2</span>
+            <strong>Roteiro</strong>
+          </div>
+          <div class="next-step-pill">
+            <span>Etapa 3</span>
+            <strong>Captação</strong>
+          </div>
+          <div class="next-step-pill">
+            <span>Etapa 4</span>
+            <strong>Entrega no Drive</strong>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn-secondary" id="edit-briefing-btn">Revisar respostas</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="briefing-footer">
+    <div class="container">
+      <p><strong>Matheus.Films</strong> — Baixada Santista (013) · Praia Grande, Santos e região</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./briefing.js"></script>
+</body>
+</html>
